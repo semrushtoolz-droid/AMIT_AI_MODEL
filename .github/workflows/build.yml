@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q AMIT_AI_MODEL_Cloud_Build_Ready_Source.zip
+        run: unzip -q AMIT_AI_MODEL_Cloud_Build_Ready_Source*.zip
 
       - name: Build APK
         working-directory: AMIT_AI_MODEL
