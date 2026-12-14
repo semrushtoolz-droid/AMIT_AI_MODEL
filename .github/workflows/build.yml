@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -oq "AMIT_AI_MODEL_Cloud_Build_Ready_Source_v2.zip" -d .
+        run: unzip -oq "AMIT_AI_MODEL_Cloud_Build_Ready_Source_v3.zip" -d .
 
       - name: Align Java and Kotlin targets
         working-directory: AMIT_AI_MODEL
