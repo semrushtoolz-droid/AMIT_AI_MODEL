@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -34,7 +34,28 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q AMIT_AI_MODEL_Cloud_Build_Ready_Source*.zip
+        run: unzip -oq AMIT_AI_MODEL_Cloud_Build_Ready_Source*.zip
+
+      - name: Align Java and Kotlin targets
+        working-directory: AMIT_AI_MODEL
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              "    buildFeatures { compose = true }",
+              """    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+              buildFeatures { compose = true }"""
+          )
+          p.write_text(s)
+          PY
 
       - name: Build APK
         working-directory: AMIT_AI_MODEL
@@ -45,3 +66,4 @@ jobs:
           name: AMIT-AI-MODEL-debug-apk
           path: AMIT_AI_MODEL/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+          
